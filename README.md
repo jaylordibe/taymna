@@ -1,8 +1,6 @@
 <div align="center">
 
-# Taymna
-
-## Give a computer time. When the time is up, make it unavailable.
+<img src="docs/images/cover.webp" width="100%" alt="Taymna — Set a time limit. Keep it enforced.">
 
 Open-source, self-hosted timed computer control —<br>
 a dashboard for you, a tiny agent for each machine.
@@ -15,7 +13,8 @@ a dashboard for you, a tiny agent for each machine.
 
 Windows · Linux · macOS
 
-**[Why&nbsp;Taymna](#why-taymna)** · **[Quick&nbsp;start](#quick-start)** ·
+**[Why&nbsp;Taymna](#why-taymna)** · **[Before&nbsp;you&nbsp;start](#before-you-start)** ·
+**[Quick&nbsp;start](#quick-start)** ·
 **[How&nbsp;it&nbsp;works](#how-it-works)** · **[Platform&nbsp;support](#platform-support)** ·
 **[Security](#security-model-in-short)** · **[Docs](#documentation)** ·
 **[Development](#development)**
@@ -66,6 +65,17 @@ locked and stays locked.
   needs to be reachable.
 - **Small on purpose** — one domain concept (*Machine → timed Session*),
   three services, Docker Compose. No Redis, no queues, no plugin system.
+
+## Before you start
+
+- **A machine for the server:** an always-on PC or home server on your LAN, or
+  a VPS. The browsers and agents that talk to it must be able to reach it.
+- **Docker with the `docker compose` plugin** on that machine (not the
+  standalone `docker-compose` v1 binary).
+- **Administrator rights** on each computer you want to control: Windows
+  (x86-64), Linux with systemd (x86-64) or macOS (Apple Silicon). See
+  [Platform support](#platform-support) for how far each is verified.
+- **No port forwarding** to those computers. Agents dial out to the server.
 
 ## Quick start
 
@@ -241,7 +251,7 @@ invariants the tests depend on, not style preferences.
 
 <div align="center">
 
-**Give a computer time. When the time is up, make it unavailable.**
+**Set a time limit. Keep it enforced.**
 
 MIT licensed. See [LICENSE](LICENSE).
 
