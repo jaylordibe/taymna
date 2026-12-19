@@ -85,7 +85,7 @@ locked and stays locked.
 git clone https://github.com/jaylordibe/taymna.git
 cd taymna
 cp .env.example .env
-$EDITOR .env          # at minimum: JWT_SECRET, ADMIN_PASSWORD, WEB_ORIGIN, NEXT_PUBLIC_API_URL
+$EDITOR .env          # at minimum: JWT_SECRET, ADMIN_PASSWORD, POSTGRES_PASSWORD (and DATABASE_URL), WEB_ORIGIN, NEXT_PUBLIC_API_URL
 docker compose up -d
 ```
 
@@ -193,6 +193,8 @@ guaranteed per OS: [docs/enforcement.md](docs/enforcement.md).
   redacted from logs.
 
 Full write-up and known limitations: [docs/security.md](docs/security.md).
+To report a vulnerability, see [SECURITY.md](SECURITY.md); please don't open a
+public issue.
 
 ## Documentation
 
@@ -213,17 +215,22 @@ Full write-up and known limitations: [docs/security.md](docs/security.md).
 ## Development
 
 Each app is self-contained with its own tooling (`yarn` for `api/` and
-`web/`, `cargo` for `agent/`).
+`web/`, `cargo` for `agent/`). You need Node 24 with Corepack enabled
+(`corepack enable`; each app pins Yarn 1), stable Rust, and Docker for the
+development database. Run each block below in its own terminal, from the
+repository root.
 
 ```bash
 # API — needs a local Postgres; api/.env.example expects this one on port 55432
 docker run -d --name taymna-dev-postgres -e POSTGRES_USER=taymna -e POSTGRES_PASSWORD=devpassword -e POSTGRES_DB=taymna -p 55432:5432 postgres:17-alpine
 cd api && cp .env.example .env && yarn install && yarn db:migrate:dev && yarn start:dev
 
-# Web
-cd web && yarn install && yarn dev
+# Web — on 3001, the origin the API allows; the API itself listens on 3000
+cd web && cp .env.local.example .env.local && yarn install && yarn dev -p 3001
 
-# Agent (no service needed for development)
+# Agent — no service needed, but it enforces for real: with no running
+# session it locks THIS machine. Start a session from the dashboard first,
+# or run it in a VM.
 cd agent && cargo run -- enroll --server http://localhost:3000 --token <token> && cargo run
 ```
 

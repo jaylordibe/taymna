@@ -8,7 +8,7 @@ this package.
 ```bash
 yarn install
 cp .env.local.example .env.local   # or just set NEXT_PUBLIC_API_URL
-yarn dev
+yarn dev -p 3001                    # the API listens on 3000 and allows this origin
 ```
 
 | Command | Purpose |
