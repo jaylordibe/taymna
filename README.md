@@ -163,11 +163,11 @@ connects with its own per-machine credential. Details:
 
 ## Platform support
 
-| OS | Runs as | Lock mechanism | Status |
+| OS | Runs as | Lock mechanism | Status ([detail](docs/enforcement.md)) |
 |---|---|---|---|
-| **Windows** (x86-64) | Windows Service (LocalSystem) | Locks the console session via `WTSQueryUserToken` + `CreateProcessAsUserW` | ✅ **Verified on real hardware** (Windows 11): locks with no session, re-locks in ~2 s, unlocks on start, locks at expiry |
-| **Linux** (x86-64, systemd) | systemd | `loginctl lock-sessions` (systemd-logind) | 🟡 Built as a static binary; decision logic verified live, the lock call itself not yet run against a real desktop |
-| **macOS** (Apple Silicon) | launchd | Simulates the system lock shortcut (needs one-time Accessibility permission) | 🟡 Builds and is reviewed; not yet run on a real Mac |
+| **Windows** (x86-64) | Windows Service (LocalSystem) | Locks the console session via `WTSQueryUserToken` + `CreateProcessAsUserW` | ✅ Verified on real hardware |
+| **Linux** (x86-64, systemd) | systemd | `loginctl lock-sessions` (systemd-logind) | 🟡 Lock call not yet run on a real desktop |
+| **macOS** (Apple Silicon) | launchd | Simulates the system lock shortcut (needs one-time Accessibility permission) | 🟡 Not yet run on a real Mac |
 
 The honest limitation shared by all three: a screen lock can't stop someone
 who knows their own OS password from unlocking (Taymna re-locks within ~2 s),
@@ -226,7 +226,7 @@ docker run -d --name taymna-dev-postgres -e POSTGRES_USER=taymna -e POSTGRES_PAS
 cd api && cp .env.example .env && yarn install && yarn db:migrate:dev && yarn start:dev
 
 # Web — on 3001, the origin the API allows; the API itself listens on 3000
-cd web && cp .env.local.example .env.local && yarn install && yarn dev -p 3001
+cd web && cp .env.local.example .env.local && yarn install && yarn dev
 
 # Agent — no service needed, but it enforces for real: with no running
 # session it locks THIS machine. Start a session from the dashboard first,
